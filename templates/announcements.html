@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">All Announcements</h2>
+{% for ann in announcements %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ ann.title }}</h5>
+        <p class="card-text">{{ ann.content }}</p>
+        <small class="text-muted">Posted: {{ ann.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

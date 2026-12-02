@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded shadow-sm">
+    <h1>Welcome to Tech University</h1>
+    <p class="lead">Your official portal for academic departments, campus news, and student announcements.</p>
+</div>
+<h3>Latest Announcements</h3>
+{% for ann in announcements %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ ann.title }}</h5>
+        <p class="card-text">{{ ann.content }}</p>
+        <small class="text-muted">Posted: {{ ann.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    </div>
+</div>
+{% endfor %}
+<a href="/announcements" class="btn btn-outline-primary">View All Announcements</a>
+{% endblock %}

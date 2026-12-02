@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: uni_postgres
+    environment:
+      POSTGRES_USER: uniuser
+      POSTGRES_PASSWORD: unipass
+      POSTGRES_DB: unidb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  web:
+    build: .
+    container_name: uni_web
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://uniuser:unipass@db:5432/unidb
+      ADMIN_USER: admin
+      ADMIN_PASS: admin123
+    depends_on:
+      - db
+    networks:
+      - app-net
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+
+networks:
+  app-net:
+    driver: bridge

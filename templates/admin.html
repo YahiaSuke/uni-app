@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Admin Panel - Manage Announcements</h2>
+
+<div class="card mb-4">
+    <div class="card-header bg-success text-white">Add New Announcement</div>
+    <div class="card-body">
+        <form method="POST" action="/admin">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Content</label>
+                <textarea name="content" class="form-control" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Publish</button>
+        </form>
+    </div>
+</div>
+
+<h4>Existing Announcements</h4>
+{% for ann in announcements %}
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="POST" action="/admin/edit/{{ ann.id }}" class="mb-2">
+            <input type="text" name="title" value="{{ ann.title }}" class="form-control mb-2" required>
+            <textarea name="content" class="form-control mb-2" rows="2" required>{{ ann.content }}</textarea>
+            <button type="submit" class="btn btn-sm btn-primary">Save Changes</button>
+        </form>
+        <form method="POST" action="/admin/delete/{{ ann.id }}">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
